@@ -79,9 +79,11 @@
 <p><a href="https://docviewkit.com/privacy/docviewkit-omni/">Privacy Policy</a> · <a href="https://docviewkit.com/license/docviewkit-omni/">End User License Agreement</a> · <a href="https://github.com/docviewkit/docviewkit-omni-ide/issues">Report an issue</a></p>
   ]]></description>
   <change-notes><![CDATA[
-    <p><b>0.1.26</b></p>
+    <p><b>0.1.29</b></p>
     <ul>
-      <li>Expanded product descriptions with every registered format, reading tools, privacy and remote workspace behavior, installation requirements, compatibility limits, and troubleshooting. Viewer remains 0.2.79.</li>
+      <li>Updated the bundled DocViewKit Viewer to 0.2.83, using the same verified artifact as the VS Code adapter.</li>
+      <li>Registered supported document file types so double-click opens the internal preview instead of an external application.</li>
+      <li>Fixed Android Studio JCEF integration, private preview page loading, and Viewer styles. Android Studio requires JetBrains' Web Browser (JCEF) plugin.</li>
     </ul>
   ]]></change-notes>
   <depends>com.intellij.modules.platform</depends>

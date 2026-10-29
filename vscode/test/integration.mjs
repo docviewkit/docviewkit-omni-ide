@@ -29,6 +29,7 @@ export async function run(_testsRoot, callback) {
     assert.ok(existsSync(process.env.DOCVIEWKIT_TEST_DONE), "Webview pixel verification timed out");
     await vscode.commands.executeCommand("workbench.action.closeActiveEditor");
   } catch (error) {
+    console.error("DocViewKit Omni host integration failed:", error);
     failure = error;
   } finally {
     await vscode.workspace.fs.delete(directory, { recursive: true, useTrash: false });

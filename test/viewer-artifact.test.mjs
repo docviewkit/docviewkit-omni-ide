@@ -19,8 +19,8 @@ test("builds one pinned, self-contained Viewer artifact for both adapters", asyn
       interfaceVersion: 1,
       package: {
         name: "@docviewkit/viewer",
-        version: "0.2.82",
-        integrity: "sha512-2EGu27BP8B1quIXtJ0ZRAz6bxl3LrsxRtzn/eFnjrXENrHFK0OYkxgE0MLgZ7i9OnGuRSSvaov0QXydASUUHyA==",
+        version: "0.2.83",
+        integrity: "sha512-+nKlOO0UntbblWrWWHMbcScgw+XrvmyhzqkaBSgVwBZ5X8VdE9uhRc5Q5gTSDS8GOgn82vqV8xQMfJ9eN8ROUQ==",
       },
       extensions: [
         "pptx", "pptm", "ppsx", "ppsm", "potx", "potm",

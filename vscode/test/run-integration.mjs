@@ -1,4 +1,4 @@
-import { runTests } from "@vscode/test-electron";
+import { downloadAndUnzipVSCode, runTests } from "@vscode/test-electron";
 import { resolve } from "node:path";
 import assert from "node:assert/strict";
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
@@ -6,6 +6,7 @@ import { tmpdir } from "node:os";
 import { createServer } from "node:net";
 
 const fixture = process.argv[2] || process.env.DOCVIEWKIT_TEST_FIXTURE || "image-worker.pdf";
+const vscodeExecutablePath = await downloadAndUnzipVSCode();
 const directory = await mkdtemp(resolve(tmpdir(), "omni-host-test-"));
 const done = resolve(directory, "done");
 const listener = createServer();
@@ -14,6 +15,7 @@ const port = listener.address().port;
 await new Promise((resolve) => listener.close(resolve));
 let launchError;
 const running = runTests({
+  vscodeExecutablePath,
   extensionDevelopmentPath: process.env.DOCVIEWKIT_TEST_EXTENSION || resolve("vscode"),
   extensionTestsPath: resolve("vscode/test/integration.mjs"),
   extensionTestsEnv: { DOCVIEWKIT_TEST_DONE: done, DOCVIEWKIT_TEST_FIXTURE: fixture },
