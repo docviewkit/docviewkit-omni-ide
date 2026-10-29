@@ -16,11 +16,15 @@ assert.ok(["vscode", "jetbrains"].includes(adapter));
 assert.ok(existsSync(chrome), `Chromium executable not found: ${chrome}`);
 
 const template = await readFile(join(root, "index.html"), "utf8");
+const nonce = "browser-regression-nonce";
+const jetbrainsSource = await readFile(new URL("../jetbrains/src/main/kotlin/com/docviewkit/omni/DocViewKitFileEditor.kt", import.meta.url), "utf8");
+const jetbrainsCsp = [...jetbrainsSource.match(/val csp = listOf\(([\s\S]*?)\)\.joinToString/u)[1].matchAll(/"([^"\n]+)"/gu)]
+  .map((match) => match[1].replaceAll("$nonce", nonce)).join("; ");
 let html;
 const renderHtml = (origin, resourceOrigin) => template
   .replace("<head>", "<head><style>:root { --vscode-editor-background: #1e1e1e; } @layer vscode-default { body { padding: 0 20px; } }</style>")
-  .replaceAll("{{CSP}}", `default-src 'none'; img-src ${resourceOrigin} blob: data:; font-src ${resourceOrigin} data:; style-src ${resourceOrigin} 'unsafe-inline'; script-src ${resourceOrigin} 'unsafe-inline' 'wasm-unsafe-eval'; worker-src ${resourceOrigin} blob:; connect-src ${origin} ${resourceOrigin}`)
-  .replaceAll("{{NONCE}}", "")
+  .replaceAll("{{CSP}}", adapter === "jetbrains" ? jetbrainsCsp : `default-src 'none'; img-src ${resourceOrigin} blob: data:; font-src ${resourceOrigin} data:; style-src ${resourceOrigin} 'unsafe-inline'; script-src ${resourceOrigin} 'unsafe-inline' 'wasm-unsafe-eval'; worker-src ${resourceOrigin} blob:; connect-src ${origin} ${resourceOrigin}`)
+  .replaceAll("{{NONCE}}", nonce)
   .replaceAll("{{HOST_BOOTSTRAP}}", `globalThis.docViewKitHost={messages:[],postMessage(message){globalThis.docViewKitHost.messages.push(message)}};globalThis.docViewKitInitial={theme:'dark',locale:'en',background:${JSON.stringify(adapter === "vscode" ? "var(--vscode-editor-background, #fff)" : "rgb(30 30 30)")}};${adapter === "vscode" ? "globalThis.docViewKitHostExecution='inline';" : ""}`)
   .replaceAll("{{HOST_SCRIPT}}", adapter === "vscode" ? `${resourceOrigin.replace("127", "%31%32%37")}/adapter/viewer.js` : `${origin}/host.js`);
 const mime = { ".js": "text/javascript", ".json": "application/json", ".wasm": "application/wasm", ".md": "text/plain", ".txt": "text/plain" };

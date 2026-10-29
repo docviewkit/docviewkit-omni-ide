@@ -41,6 +41,11 @@ class AdapterContractTest {
 
     @Test
     fun `serves only bundled Viewer assets and the current document bytes`() {
+        val shell = "<!doctype html><title>DocViewKit Omni</title>".toByteArray()
+        assertArrayEquals(shell, viewerResource("/", null, shell)?.bytes)
+        assertArrayEquals(shell, viewerResource("/index.html", null, shell)?.bytes)
+        assertEquals("text/html", viewerResource("/", null, shell)?.mimeType)
+        assertNull(viewerResource("/", null))
         assertTrue(viewerResource("/host.js", null)?.bytes?.isNotEmpty() == true)
         assertEquals("text/javascript", viewerResource("/host.js", null)?.mimeType)
         assertArrayEquals(byteArrayOf(1, 2, 3), viewerResource("/document", byteArrayOf(1, 2, 3))?.bytes)

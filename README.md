@@ -47,7 +47,7 @@ Preview OFD 1.0 and 1.1 fixed-layout documents (`.ofd`) locally in a read-only e
 
 - **VS Code:** desktop VS Code 1.125.0 or newer, with Webview support. Install `docviewkit.docviewkit-omni` from [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=docviewkit.docviewkit-omni) or [Open VSX](https://open-vsx.org/extension/docviewkit/docviewkit-omni).
 - **Offline VS Code:** download the VSIX and SHA-256 file from [GitHub Releases](https://github.com/docviewkit/docviewkit-omni-ide/releases), verify the checksum, then choose **Install from VSIX…**.
-- **JetBrains:** a compatible IntelliJ Platform 2025.2+ IDE (build 252+) using its bundled JetBrains Runtime with JCEF. Install from **Settings → Plugins → Marketplace**, or install an available plugin ZIP from disk. JCEF unavailability produces a diagnostic.
+- **JetBrains:** a compatible IntelliJ Platform 2025.2+ IDE (build 252+) using its bundled JetBrains Runtime with JCEF. Install from **Settings → Plugins → Marketplace**, or install an available plugin ZIP from disk. In Android Studio, also install JetBrains' **Web Browser (JCEF)** plugin from Marketplace and restart. JCEF unavailability produces a diagnostic.
 
 Open a supported file normally. In VS Code, use **Open With… → DocViewKit Omni** if another editor is selected. Supported local files can be previewed offline after installation; extension installation and updates use the host's distribution service. Other VS Code-compatible editors and remote workspace configurations need their own host compatibility validation.
 

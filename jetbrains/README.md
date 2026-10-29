@@ -51,7 +51,7 @@ Install **DocViewKit Omni** through **Settings → Plugins → Marketplace**, th
 
 ## Troubleshooting
 
-If JCEF is unavailable, switch to the IDE's bundled JetBrains Runtime with JCEF. If a document renders incorrectly, copy the relevant DocViewKit Omni messages from the IDE log and include the plugin version, IDE version, file format, and reproduction steps in an [issue](https://github.com/docviewkit/docviewkit-omni-ide/issues). Remove private paths or document content before sharing; attach a document only if you have permission.
+In Android Studio, install JetBrains' **Web Browser (JCEF)** plugin from Marketplace and restart the IDE. If JCEF is unavailable in another JetBrains IDE, switch to its bundled JetBrains Runtime with JCEF. If a document renders incorrectly, copy the relevant DocViewKit Omni messages from the IDE log and include the plugin version, IDE version, file format, and reproduction steps in an [issue](https://github.com/docviewkit/docviewkit-omni-ide/issues). Remove private paths or document content before sharing; attach a document only if you have permission.
 
 The bundled DocViewKit Viewer includes every available format and is licensed under Apache-2.0. Third-party components retain their included notices. DocViewKit Omni is powered by [DocViewKit Viewer](https://docviewkit.com/).
 

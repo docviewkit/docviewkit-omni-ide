@@ -31,7 +31,20 @@ val prepareViewer by tasks.registering(Exec::class) {
     outputs.dir("../build/viewer")
 }
 
+val preparePluginXml by tasks.registering(Copy::class) {
+    dependsOn(prepareViewer)
+    val extensions = providers.fileContents(layout.projectDirectory.file("../build/viewer/extensions.txt")).asText
+    inputs.property("viewerExtensions", extensions)
+    from("src/main/resources/META-INF/plugin.xml")
+    into(layout.buildDirectory.dir("generatedPluginXml"))
+    filter { line -> line.replace("@DOCVIEWKIT_EXTENSIONS@", extensions.get().lineSequence().filter(String::isNotBlank).joinToString(";")) }
+}
+
 tasks {
+    patchPluginXml {
+        dependsOn(preparePluginXml)
+        inputFile.set(layout.buildDirectory.file("generatedPluginXml/plugin.xml"))
+    }
     processResources {
         dependsOn(prepareViewer)
         from("../build/viewer") { into("viewer") }

@@ -74,7 +74,7 @@
 <p>Requires a compatible JetBrains IDE based on IntelliJ Platform <strong>2025.2 or newer</strong> (build <strong>252+</strong>) and a bundled JetBrains Runtime with <strong>JCEF</strong>. Use the versions supported by the plugin's Marketplace compatibility listing. If JCEF is unavailable, the plugin shows an explicit diagnostic; it does not substitute an image preview or a remote conversion service.</p>
 <p>Install <strong>DocViewKit Omni</strong> through <strong>Settings → Plugins → Marketplace</strong>, then open a supported file in the IDE. To install an offline build, download the JetBrains ZIP from the available release or build artifacts and use <strong>Install Plugin from Disk…</strong>. Supported local files can be previewed without a network connection after installation. IDE-managed remote workspace behavior depends on the host's filesystem and browser support.</p>
 <h2>Troubleshooting</h2>
-<p>If JCEF is unavailable, switch to the IDE's bundled JetBrains Runtime with JCEF. If a document renders incorrectly, copy the relevant DocViewKit Omni messages from the IDE log and include the plugin version, IDE version, file format, and reproduction steps in an <a href="https://github.com/docviewkit/docviewkit-omni-ide/issues">issue</a>. Remove private paths or document content before sharing; attach a document only if you have permission.</p>
+<p>In Android Studio, install JetBrains' <strong>Web Browser (JCEF)</strong> plugin from Marketplace and restart the IDE. If JCEF is unavailable in another JetBrains IDE, switch to its bundled JetBrains Runtime with JCEF. If a document renders incorrectly, copy the relevant DocViewKit Omni messages from the IDE log and include the plugin version, IDE version, file format, and reproduction steps in an <a href="https://github.com/docviewkit/docviewkit-omni-ide/issues">issue</a>. Remove private paths or document content before sharing; attach a document only if you have permission.</p>
 <p>The bundled DocViewKit Viewer includes every available format and is licensed under Apache-2.0. Third-party components retain their included notices. DocViewKit Omni is powered by <a href="https://docviewkit.com/">DocViewKit Viewer</a>.</p>
 <p><a href="https://docviewkit.com/privacy/docviewkit-omni/">Privacy Policy</a> · <a href="https://docviewkit.com/license/docviewkit-omni/">End User License Agreement</a> · <a href="https://github.com/docviewkit/docviewkit-omni-ide/issues">Report an issue</a></p>
   ]]></description>
@@ -85,7 +85,10 @@
     </ul>
   ]]></change-notes>
   <depends>com.intellij.modules.platform</depends>
+  <depends optional="true" config-file="jcef.xml">com.intellij.modules.jcef</depends>
   <extensions defaultExtensionNs="com.intellij">
+    <fileType name="DocViewKit Omni" implementationClass="com.docviewkit.omni.DocViewKitFileType"
+              fieldName="INSTANCE" extensions="@DOCVIEWKIT_EXTENSIONS@"/>
     <fileEditorProvider implementation="com.docviewkit.omni.DocViewKitFileEditorProvider"/>
   </extensions>
 </idea-plugin>

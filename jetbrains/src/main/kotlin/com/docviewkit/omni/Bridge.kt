@@ -25,7 +25,8 @@ fun allowedExternalUri(value: String): URI? = try {
 
 fun isSupportedFileName(name: String): Boolean = name.substringAfterLast('.', "").lowercase() in supportedExtensions
 
-fun viewerResource(path: String, documentBytes: ByteArray?): ViewerResource? {
+fun viewerResource(path: String, documentBytes: ByteArray?, viewerHtml: ByteArray? = null): ViewerResource? {
+    if (path == "/" || path == "/index.html") return viewerHtml?.let { ViewerResource(it, "text/html") }
     if (path == "/document") return documentBytes?.let { ViewerResource(it, "application/octet-stream") }
     if (!path.matches(Regex("/[A-Za-z0-9._/-]+")) || ".." in path) return null
     val bytes = BridgeMarker::class.java.getResourceAsStream("/viewer$path")?.use { it.readBytes() } ?: return null

@@ -67,6 +67,11 @@ try {
   const jetbrainsRoot = join(jarRoot, "viewer");
   const vscodeManifest = JSON.parse(await readFile(join(vscodeRoot, "manifest.json"), "utf8"));
   const jetbrainsManifest = JSON.parse(await readFile(join(jetbrainsRoot, "manifest.json"), "utf8"));
+  const pluginXml = await readFile(join(jarRoot, "META-INF/plugin.xml"), "utf8");
+  assert.ok(pluginXml.includes(`extensions="${jetbrainsManifest.extensions.join(";")}"`),
+    "JetBrains file types must register the shared format manifest");
+  assert.match(pluginXml, /<depends optional="true" config-file="jcef\.xml">com\.intellij\.modules\.jcef<\/depends>/u);
+  assert.ok((await readFile(join(jarRoot, "META-INF/jcef.xml"), "utf8")).includes("<idea-plugin"));
   assert.deepEqual(jetbrainsManifest, vscodeManifest);
   await Promise.all([verify(vscodeRoot, vscodeManifest), verify(jetbrainsRoot, jetbrainsManifest)]);
   console.log(`Package contract passed: ${Object.keys(vscodeManifest.files).length} identical Viewer files`);

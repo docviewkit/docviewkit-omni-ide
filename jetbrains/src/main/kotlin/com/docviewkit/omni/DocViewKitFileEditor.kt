@@ -12,6 +12,7 @@ import com.intellij.openapi.fileEditor.FileEditorPolicy
 import com.intellij.openapi.fileEditor.FileEditorProvider
 import com.intellij.openapi.fileEditor.FileEditorState
 import com.intellij.openapi.project.Project
+import com.intellij.openapi.project.DumbAware
 import com.intellij.openapi.util.UserDataHolderBase
 import com.intellij.openapi.vfs.VirtualFile
 import com.intellij.openapi.vfs.VirtualFileManager
@@ -50,7 +51,7 @@ import javax.swing.JPanel
 private const val ORIGIN = "https://docviewkit-omni.invalid"
 private const val INTERFACE_VERSION = 1
 
-class DocViewKitFileEditorProvider : FileEditorProvider {
+class DocViewKitFileEditorProvider : FileEditorProvider, DumbAware {
     override fun accept(project: Project, file: VirtualFile): Boolean = !file.isDirectory && isSupportedFileName(file.name)
     override fun createEditor(project: Project, file: VirtualFile): FileEditor = DocViewKitFileEditor(project, file)
     override fun getEditorTypeId(): String = "docviewkit-omni-preview"
@@ -67,15 +68,21 @@ private class DocViewKitFileEditor(
     private val browser: JBCefBrowser?
     private val query: JBCefJSQuery?
     private val root: JComponent
+    @Volatile private var viewerHtml: ByteArray? = null
     @Volatile private var documentBytes: ByteArray? = null
 
     init {
-        if (!JBCefApp.isSupported()) {
+        val jcefSupported = try {
+            JBCefApp.isSupported()
+        } catch (_: LinkageError) {
+            false
+        }
+        if (!jcefSupported) {
             browser = null
             query = null
             root = JPanel(BorderLayout()).apply {
                 border = JBUI.Borders.empty(24)
-                add(JBLabel("<html><h2>DocViewKit Omni</h2>JCEF is unavailable / JCEF 不可用。<br>Use the IDE's bundled JetBrains Runtime with JCEF.</html>"), BorderLayout.NORTH)
+                add(JBLabel("<html><h2>DocViewKit Omni</h2>JCEF is unavailable / JCEF 不可用。<br>Android Studio: install JetBrains' Web Browser (JCEF) plugin and restart.<br>Android Studio：请安装 JetBrains 的 Web Browser (JCEF) 插件并重启。<br>Use the IDE's bundled JetBrains Runtime with JCEF.</html>"), BorderLayout.NORTH)
             }
         } else {
             val cefBrowser = JBCefBrowser()
@@ -100,14 +107,15 @@ private class DocViewKitFileEditor(
                 "default-src 'none'",
                 "img-src 'self' blob: data:",
                 "font-src 'self' data:",
-                "style-src 'self' 'unsafe-inline' 'nonce-$nonce'",
+                "style-src 'self' 'unsafe-inline'",
                 "script-src 'self' 'nonce-$nonce' 'wasm-unsafe-eval'",
                 "worker-src 'self' blob:",
                 "connect-src 'self'",
             ).joinToString("; ")
             val bootstrap = "globalThis.docViewKitHost={postMessage(message){${cefQuery.inject("JSON.stringify(message)")}}};" +
                 "globalThis.docViewKitInitial={theme:${jsonString(currentTheme())},locale:${jsonString(Locale.getDefault().toLanguageTag())},background:${jsonString(currentBackground())}};"
-            cefBrowser.loadHTML(renderViewerHtml(template, csp, nonce, bootstrap, "$ORIGIN/host.js"), "$ORIGIN/")
+            viewerHtml = renderViewerHtml(template, csp, nonce, bootstrap, "$ORIGIN/host.js").toByteArray(Charsets.UTF_8)
+            cefBrowser.loadURL("$ORIGIN/")
 
             project.messageBus.connect(this).apply {
                 subscribe(VirtualFileManager.VFS_CHANGES, object : BulkFileListener {
@@ -173,7 +181,7 @@ private class DocViewKitFileEditor(
             override fun getResourceHandler(browser: CefBrowser, frame: CefFrame, request: CefRequest): CefResourceHandler {
                 val uri = runCatching { URI(request.url) }.getOrNull()
                 if (uri?.scheme != "https" || uri.host != "docviewkit-omni.invalid") return BytesHandler(null, 403, this@DocViewKitFileEditor)
-                return BytesHandler(viewerResource(uri.path, documentBytes), 200, this@DocViewKitFileEditor)
+                return BytesHandler(viewerResource(uri.path, documentBytes, viewerHtml), 200, this@DocViewKitFileEditor)
             }
         }
 
@@ -216,7 +224,7 @@ private class BytesHandler(resource: ViewerResource?, requestedStatus: Int, pare
         (resource?.bytes ?: ByteArray(0)).inputStream(),
         resource?.mimeType ?: "text/plain",
         parent,
-        mapOf("Cache-Control" to if (resource?.mimeType == "application/octet-stream") "no-store" else "public, max-age=31536000, immutable"),
+        mapOf("Cache-Control" to if (resource?.mimeType in setOf("application/octet-stream", "text/html")) "no-store" else "public, max-age=31536000, immutable"),
     ) {
     private val status = if (resource == null && requestedStatus == 200) 404 else requestedStatus
 
