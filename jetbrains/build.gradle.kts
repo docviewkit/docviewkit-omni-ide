@@ -6,7 +6,7 @@ plugins {
 }
 
 group = "com.docviewkit.omni"
-version = "0.1.29"
+version = "0.1.30"
 
 dependencies {
     testImplementation("junit:junit:4.13.2")
