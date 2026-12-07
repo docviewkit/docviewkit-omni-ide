@@ -5,10 +5,10 @@
 | 项目 | 内容 |
 | --- | --- |
 | 产品名称 | DocViewKit Omni |
-| 文档版本 | 1.27 |
+| 文档版本 | 1.28 |
 | 产品阶段 | 首发正式版规划 |
-| 文档状态 | 0.1.30 已实现 |
-| 更新日期 | 2026-11-10 |
+| 文档状态 | 0.1.31 已实现 |
+| 更新日期 | 2026-12-07 |
 | 目标仓库 | `docviewkitOmniForIde` |
 | Web 项目 | 独立仓库、独立发布，本仓库仅消费其构建产物 |
 
@@ -154,7 +154,7 @@ docviewkitOmniForIde/
 
 插件构建必须固定产物版本和校验和。禁止引用 `latest`、运行时远程地址或未经校验的本地目录。
 
-首版冻结为 `@docviewkit/viewer@0.2.53`，0.1.6 双宿主统一升级为 `@docviewkit/viewer@0.2.54`，0.1.11 双宿主统一升级为 `@docviewkit/viewer@0.2.56`，0.1.12 双宿主统一升级为 `@docviewkit/viewer@0.2.58`，0.1.13 双宿主统一升级为 `@docviewkit/viewer@0.2.59`，0.1.14 双宿主统一升级为 `@docviewkit/viewer@0.2.60`，0.1.15 双宿主统一升级为 `@docviewkit/viewer@0.2.61`，0.1.16 双宿主统一升级为 `@docviewkit/viewer@0.2.62`，0.1.17 双宿主统一升级为 `@docviewkit/viewer@0.2.63`，0.1.18 双宿主统一升级为 `@docviewkit/viewer@0.2.65`，0.1.19 双宿主统一升级为 `@docviewkit/viewer@0.2.69`，0.1.22 双宿主统一升级为 `@docviewkit/viewer@0.2.74`，0.1.23 双宿主统一升级为 `@docviewkit/viewer@0.2.77`，0.1.24 双宿主统一升级为 `@docviewkit/viewer@0.2.79`，0.1.27 双宿主统一升级为 `@docviewkit/viewer@0.2.80`，0.1.28 双宿主统一升级为 `@docviewkit/viewer@0.2.82`，0.1.29 双宿主统一升级为 `@docviewkit/viewer@0.2.83`，0.1.30 双宿主统一升级为 `@docviewkit/viewer@0.2.84`，宿主接口版本保持 `1`。npm lockfile 固定 registry integrity，构建产物 `manifest.json` 再记录每个 Viewer 文件的 SHA-256；VSIX 与 JetBrains ZIP 必须通过双包清单和逐文件哈希一致性测试。
+首版冻结为 `@docviewkit/viewer@0.2.53`，0.1.6 双宿主统一升级为 `@docviewkit/viewer@0.2.54`，0.1.11 双宿主统一升级为 `@docviewkit/viewer@0.2.56`，0.1.12 双宿主统一升级为 `@docviewkit/viewer@0.2.58`，0.1.13 双宿主统一升级为 `@docviewkit/viewer@0.2.59`，0.1.14 双宿主统一升级为 `@docviewkit/viewer@0.2.60`，0.1.15 双宿主统一升级为 `@docviewkit/viewer@0.2.61`，0.1.16 双宿主统一升级为 `@docviewkit/viewer@0.2.62`，0.1.17 双宿主统一升级为 `@docviewkit/viewer@0.2.63`，0.1.18 双宿主统一升级为 `@docviewkit/viewer@0.2.65`，0.1.19 双宿主统一升级为 `@docviewkit/viewer@0.2.69`，0.1.22 双宿主统一升级为 `@docviewkit/viewer@0.2.74`，0.1.23 双宿主统一升级为 `@docviewkit/viewer@0.2.77`，0.1.24 双宿主统一升级为 `@docviewkit/viewer@0.2.79`，0.1.27 双宿主统一升级为 `@docviewkit/viewer@0.2.80`，0.1.28 双宿主统一升级为 `@docviewkit/viewer@0.2.82`，0.1.29 双宿主统一升级为 `@docviewkit/viewer@0.2.83`，0.1.30 双宿主统一升级为 `@docviewkit/viewer@0.2.84`，0.1.31 双宿主统一升级为 `@docviewkit/viewer@0.2.87`，宿主接口版本保持 `1`。npm lockfile 固定 registry integrity，构建产物 `manifest.json` 再记录每个 Viewer 文件的 SHA-256；VSIX 与 JetBrains ZIP 必须通过双包清单和逐文件哈希一致性测试。
 
 ### 8.2 最小宿主消息语义
 
@@ -400,3 +400,4 @@ Web 到宿主：
 | 2026-10-23 | 1.25 | 0.1.28 双宿主统一升级 Viewer 0.2.82，更新固定版本与产物完整性校验 |
 | 2026-10-29 | 1.26 | 0.1.29 双宿主统一升级 Viewer 0.2.83，补齐 JetBrains 文件类型注册与 Android Studio JCEF 依赖、私有首页加载和样式回归 |
 | 2026-11-10 | 1.27 | 0.1.30 双宿主统一升级 Viewer 0.2.84，更新固定版本与产物完整性校验 |
+| 2026-12-07 | 1.28 | 0.1.31 双宿主统一升级 Viewer 0.2.87，更新固定版本与产物完整性校验 |
